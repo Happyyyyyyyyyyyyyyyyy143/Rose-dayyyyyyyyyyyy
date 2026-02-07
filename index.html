@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Baccha ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a0b2e 50%, #0c1b33 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Page Container */
+        .page-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .page-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .page {
+            display: none;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .dot.active {
+            background: #ff3366;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px #ff3366;
+        }
+        
+        .dot.completed::after {
+            content: '✓';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            font-size: 12px;
+            color: #fff;
+        }
+        
+        /* Common Styles */
+        .page-title {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff3366, #ff9933, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 30px rgba(255, 51, 102, 0.3);
+            animation: pulse 3s infinite;
+        }
+        
+        .page-subtitle {
+            font-size: 1.5rem;
+            color: #ffccff;
+            margin-bottom: 40px;
+            text-align: center;
+            opacity: 0.9;
+        }
+        
+        /* Page 1 - Welcome */
+        .welcome-message {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 30px auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 1.5s ease;
+        }
+        
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .baccha-name {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        /* Page 2 - Puzzle 1: Love Code */
+        .puzzle-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 30px auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .puzzle-instruction {
+            font-size: 1.3rem;
+            color: #aaddff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .code-input {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .code-digit {
+            width: 70px;
+            height: 70px;
+            font-size: 2.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .code-digit:focus {
+            border-color: #ff3366;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+            transform: scale(1.05);
+        }
+        
+        /* Page 3 - Puzzle 2: Heart Memory Game */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ff3366, #ff9933);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            position: relative;
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(0);
+        }
+        
+        .memory-card .front, .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .memory-card .front {
+            background: linear-gradient(135deg, #1a0b2e, #0c1b33);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card .back {
+            background: linear-gradient(135deg, #ff3366, #ff9933);
+        }
+        
+        /* Page 4 - Final Surprise */
+        .final-surprise {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .heart-container {
+            width: 300px;
+            height: 300px;
+            margin: 40px auto;
+            position: relative;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff3366;
+            clip-path: polygon(50% 15%, 80% 0, 100% 35%, 50% 100%, 0 35%, 20% 0);
+            box-shadow: 0 0 50px rgba(255, 51, 102, 0.7);
+        }
+        
+        .heart-inner {
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            background: #ff6699;
+            clip-path: polygon(50% 15%, 80% 0, 100% 35%, 50% 100%, 0 35%, 20% 0);
+            top: 15%;
+            left: 15%;
+        }
+        
+        /* Page 5 - Rose Day Surprise */
+        .rose-day-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .rose-container-3d {
+            width: 400px;
+            height: 500px;
+            margin: 40px auto;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .rose-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: floatRose 8s ease-in-out infinite, rotateRose 40s linear infinite;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ff3366 0%, #cc0044 100%);
+            border-radius: 0 120px 0 120px;
+            transform-origin: bottom center;
+            box-shadow: 
+                inset 0 0 20px rgba(255, 255, 255, 0.4),
+                0 0 40px rgba(255, 51, 102, 0.8);
+            transition: all 0.5s ease;
+            top: 150px;
+            left: 140px;
+        }
+        
+        .petal1 { transform: rotate(0deg) translateY(-140px); }
+        .petal2 { transform: rotate(45deg) translateY(-140px); background: radial-gradient(circle, #ff3366 0%, #dd1155 100%); }
+        .petal3 { transform: rotate(90deg) translateY(-140px); }
+        .petal4 { transform: rotate(135deg) translateY(-140px); background: radial-gradient(circle, #ff3366 0%, #dd1155 100%); }
+        .petal5 { transform: rotate(180deg) translateY(-140px); }
+        .petal6 { transform: rotate(225deg) translateY(-140px); background: radial-gradient(circle, #ff3366 0%, #dd1155 100%); }
+        .petal7 { transform: rotate(270deg) translateY(-140px); }
+        .petal8 { transform: rotate(315deg) translateY(-140px); background: radial-gradient(circle, #ff3366 0%, #dd1155 100%); }
+        
+        .stem-rose {
+            position: absolute;
+            width: 20px;
+            height: 350px;
+            background: linear-gradient(to bottom, #00aa55, #008844);
+            top: 270px;
+            left: 190px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 170, 85, 0.6);
+        }
+        
+        .leaf-rose {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background: radial-gradient(ellipse, #00aa55, #006633);
+            border-radius: 0 50px 0 50px;
+            top: 420px;
+            left: 210px;
+            transform: rotate(-30deg);
+            box-shadow: 0 0 20px rgba(0, 170, 85, 0.5);
+        }
+        
+        .leaf-rose:nth-child(2) {
+            left: 140px;
+            transform: rotate(30deg) scaleX(-1);
+            top: 480px;
+        }
+        
+        .rose-message {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 40px auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-left: 5px solid #ff3366;
+            border-right: 5px solid #ff3366;
+        }
+        
+        .rose-quote {
+            font-size: 1.8rem;
+            color: #ffccff;
+            font-style: italic;
+            margin: 20px 0;
+            padding: 20px;
+            border-left: 3px solid #ff3366;
+            background: rgba(255, 51, 102, 0.1);
+            border-radius: 10px;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff3366, #ff9933);
+            border: none;
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: block;
+            margin: 40px auto;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 51, 102, 0.5);
+            background: linear-gradient(45deg, #ff4488, #ffaa44);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn.hidden {
+            display: none;
+        }
+        
+        .rose-btn {
+            background: linear-gradient(45deg, #ff3366, #cc0044);
+            font-size: 1.5rem;
+            padding: 20px 50px;
+        }
+        
+        .rose-btn:hover {
+            background: linear-gradient(45deg, #ff4488, #dd1155);
+        }
+        
+        /* Puzzle Hints */
+        .hint-box {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            display: none;
+        }
+        
+        .hint-box.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .hint-title {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .hint-text {
+            color: #ffcc99;
+            font-size: 1.1rem;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            max-width: 800px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 40px auto 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff3366, #ff9933);
+            width: 0%;
+            transition: width 1s;
+            border-radius: 5px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: #ffccff;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+        
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            font-size: 24px;
+            color: #ff3366;
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+        }
+        
+        /* Rose Petal Background */
+        .rose-petals-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ff3366 0%, #ff6699 100%);
+            border-radius: 0 30px 0 30px;
+            opacity: 0;
+            animation: floatPetal 15s linear infinite;
+            transform: rotate(45deg);
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366; }
+            50% { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff3366, 0 0 60px #ff3366; }
+        }
+        
+        @keyframes floatRose {
+            0%, 100% { transform: translateY(0) rotateY(0); }
+            50% { transform: translateY(-30px) rotateY(20deg); }
+        }
+        
+        @keyframes rotateRose {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        @keyframes floatPetal {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title { font-size: 2.5rem; }
+            .page-subtitle { font-size: 1.2rem; }
+            .memory-game { grid-template-columns: repeat(3, 1fr); }
+            .code-digit { width: 50px; height: 50px; font-size: 2rem; }
+            .nav-dots { right: 15px; }
+            .rose-container-3d { width: 300px; height: 400px; }
+            .petal { width: 90px; height: 90px; top: 120px; left: 105px; }
+            .stem-rose { left: 140px; }
+            .leaf-rose { left: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <!-- Hearts Background -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+    
+    <!-- Rose Petals Background -->
+    <div class="rose-petals-bg" id="rose-petals-bg"></div>
+    
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" data-page="1"></div>
+        <div class="dot" data-page="2"></div>
+        <div class="dot" data-page="3"></div>
+        <div class="dot" data-page="4"></div>
+        <div class="dot" data-page="5"></div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-text" id="progress-text">Starting your adventure...</div>
+    
+    <!-- PAGE 1 - WELCOME -->
+    <div class="page-container active" id="page1">
+        <div class="page active">
+            <h1 class="page-title">For My Dearest <span class="baccha-name">Baccha</span> ❤️</h1>
+            <p class="page-subtitle">A journey of love, puzzles, and surprises awaits you!</p>
+            
+            <div class="welcome-message">
+                <p class="message-text">
+                    My dear <span class="baccha-name">Baccha</span>,<br><br>
+                    Even though miles separate us, my heart finds its way to you every single day. 
+                    I've created this special adventure just for you - filled with puzzles, surprises, 
+                    and all my love. Each page holds a piece of my heart, but you'll need to solve 
+                    the puzzles to uncover them all.<br><br>
+                    Are you ready to begin our adventure?
+                </p>
+                
+                <button class="btn" id="start-btn">
+                    <i class="fas fa-play-circle"></i> Start Our Adventure!
+                </button>
+            </div>
+            
+            <div class="hint-box" id="page1-hint">
+                <div class="hint-title"><i class="fas fa-lightbulb"></i> Hint for Next Page:</div>
+                <p class="hint-text">Click the "Start Our Adventure!" button to begin. The first puzzle awaits on the next page!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 2 - PUZZLE 1: LOVE CODE -->
+    <div class="page-container" id="page2">
+        <div class="page">
+            <h1 class="page-title">Puzzle 1: The Love Code</h1>
+            <p class="page-subtitle">Decode the secret message to continue</p>
+            
+            <div class="puzzle-container">
+                <p class="puzzle-instruction">
+                    My dear <span class="baccha-name">Baccha</span>, our love has a special code.<br>
+                    It's the number of letters in the sweet name I call you:<br>
+                    <span class="baccha-name" style="font-size: 2rem;">BACCHA</span><br><br>
+                    Enter the code below to unlock the next page:
+                </p>
+                
+                <div class="code-input">
+                    <input type="text" maxlength="1" class="code-digit" id="digit1">
+                    <input type="text" maxlength="1" class="code-digit" id="digit2">
+                    <input type="text" maxlength="1" class="code-digit" id="digit3">
+                    <span style="color: #ff3366; font-size: 2rem; margin: 0 10px;">=</span>
+                    <input type="text" maxlength="1" class="code-digit" id="digit4" readonly style="background: rgba(255, 51, 102, 0.3);">
+                    <input type="text" maxlength="1" class="code-digit" id="digit5" readonly style="background: rgba(255, 51, 102, 0.3);">
+                    <input type="text" maxlength="1" class="code-digit" id="digit6" readonly style="background: rgba(255, 51, 102, 0.3);">
+                </div>
+                
+                <p class="puzzle-instruction">
+                    <i class="fas fa-key"></i> Code Rule: B+A+C+C+H+A = ?
+                </p>
+                
+                <button class="btn hidden" id="solve-btn1">
+                    <i class="fas fa-lock-open"></i> Unlock Next Page
+                </button>
+                
+                <button class="btn" id="hint-btn1">
+                    <i class="fas fa-question-circle"></i> Need a Hint?
+                </button>
+            </div>
+            
+            <div class="hint-box" id="page2-hint">
+                <div class="hint-title"><i class="fas fa-lightbulb"></i> Hint:</div>
+                <p class="hint-text">Count the letters: B=2, A=1, C=3, C=3, H=8, A=1. Now add them together: 2+1+3+3+8+1 = ?</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 3 - PUZZLE 2: HEART MEMORY GAME -->
+    <div class="page-container" id="page3">
+        <div class="page">
+            <h1 class="page-title">Puzzle 2: Heart Memory Game</h1>
+            <p class="page-subtitle">Find all matching pairs to continue</p>
+            
+            <div class="puzzle-container">
+                <p class="puzzle-instruction">
+                    Find all 6 matching pairs of hearts! Each pair represents a month we've shared special memories.<br>
+                    Complete the game to unlock the final page.
+                </p>
+                
+                <div class="memory-game" id="memory-game">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <p id="moves-counter">Moves: 0</p>
+                    <p id="pairs-counter">Pairs Found: 0/6</p>
+                </div>
+                
+                <button class="btn hidden" id="solve-btn2">
+                    <i class="fas fa-heart"></i> Proceed to Final Surprise
+                </button>
+                
+                <button class="btn" id="hint-btn2">
+                    <i class="fas fa-question-circle"></i> Game Hint
+                </button>
+            </div>
+            
+            <div class="hint-box" id="page3-hint">
+                <div class="hint-title"><i class="fas fa-lightbulb"></i> Memory Game Strategy:</div>
+                <p class="hint-text">Focus on remembering the positions of the heart emojis. They appear in pairs: ❤️, 💖, 💕, 💓, 💗, 💘. Try to make matches with as few moves as possible!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 4 - FINAL SURPRISE -->
+    <div class="page-container" id="page4">
+        <div class="page">
+            <h1 class="page-title">Final Surprise for My <span class="baccha-name">Baccha</span>!</h1>
+            <p class="page-subtitle">You've unlocked my heart completely ❤️</p>
+            
+            <div class="final-surprise">
+                <div class="heart-container">
+                    <div class="heart"></div>
+                    <div class="heart-inner"></div>
+                </div>
+                
+                <div class="puzzle-container">
+                    <p class="message-text">
+                        My dearest <span class="baccha-name">Baccha</span>,<br><br>
+                        You've successfully completed all the puzzles and unlocked the deepest chambers of my heart! 
+                        Every challenge you faced represents the journey we're on together - sometimes puzzling, 
+                        always exciting, and filled with love at every step.<br><br>
+                        
+                        Distance may keep us apart physically, but nothing can separate our hearts. 
+                        You're always in my thoughts, and I carry you with me wherever I go.<br><br>
+                        
+                        This is just the beginning of our adventure. The real journey is the one we'll take together, 
+                        side by side, when the distance finally disappears.<br><br>
+                        
+                        With all my love, now and forever.
+                    </p>
+                    
+                    <button class="btn" id="final-confetti">
+                        <i class="fas fa-birthday-cake"></i> Launch Celebration Confetti!
+                    </button>
+                    
+                    <button class="btn" id="restart-btn">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 5 - ROSE DAY SURPRISE -->
+    <div class="page-container" id="page5">
+        <div class="page">
+            <h1 class="page-title">Rose Day Surprise for My <span class="baccha-name">Baccha</span>! 🌹</h1>
+            <p class="page-subtitle">Every Rose Whispers Your Name</p>
+            
+            <div class="rose-day-container">
+                <div class="rose-container-3d">
+                    <div class="rose-3d">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="petal petal6"></div>
+                        <div class="petal petal7"></div>
+                        <div class="petal petal8"></div>
+                        <div class="stem-rose"></div>
+                        <div class="leaf-rose"></div>
+                        <div class="leaf-rose"></div>
+                    </div>
+                </div>
+                
+                <div class="rose-message">
+                    <p class="message-text">
+                        My beautiful <span class="baccha-name">Baccha</span>,<br><br>
+                        Just like this rose that blooms with patience and care, my love for you grows stronger with each passing day. 
+                        This virtual rose may not have a fragrance you can smell, but I hope it carries the sweet scent of my affection across the miles.<br><br>
+                        
+                        On this Rose Day, I want you to know that you're more beautiful than the most perfect rose. 
+                        Your smile brightens my world, your laughter is my favorite melody, and your presence in my life is the greatest gift.
+                    </p>
+                    
+                    <div class="rose-quote">
+                        "I would rather have one rose and a kind word from you<br>
+                        Than all the flowers and compliments in the world."
+                    </div>
+                    
+                    <div class="rose-quote">
+                        "Like a rose that blooms in the morning dew,<br>
+                        My love for you is forever fresh and true."
+                    </div>
+                    
+                    <div class="rose-quote">
+                        "This rose is for you, my dearest Baccha,<br>
+                        A symbol of love that distance can't capture."
+                    </div>
+                    
+                    <p class="message-text">
+                        Even though I can't hand you this rose in person, know that I'm sending it with all my heart. 
+                        Each petal represents a beautiful memory we've shared, a laugh we've enjoyed, or a moment when you made my heart skip a beat.<br><br>
+                        
+                        Happy Rose Day, my love. May this virtual rose remind you that no matter the distance, 
+                        you're always in my thoughts and forever in my heart.
+                    </p>
+                    
+                    <button class="btn rose-btn" id="more-roses">
+                        <i class="fas fa-rose"></i> Send More Virtual Roses
+                    </button>
+                    
+                    <button class="btn" id="back-to-start">
+                        <i class="fas fa-home"></i> Back to Beginning
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current page tracking
+        let currentPage = 1;
+        const totalPages = 5;
+        
+        // Page elements
+        const pageContainers = document.querySelectorAll('.page-container');
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.dot');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentPage - 1) / (totalPages - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            const messages = [
+                "Starting your adventure...",
+                "Solving Puzzle 1...",
+                "Playing Memory Game...",
+                "Final Surprise Unlocked!",
+                "Rose Day Surprise!"
+            ];
+            progressText.textContent = messages[currentPage - 1];
+            
+            // Mark completed dots
+            dots.forEach((dot, index) => {
+                if (index + 1 < currentPage) {
+                    dot.classList.add('completed');
+                }
+                if (index + 1 === currentPage) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Switch page function
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            
+            // Hide current page
+            pageContainers.forEach(container => container.classList.remove('active'));
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show new page
+            currentPage = pageNum;
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            document.querySelector(`#page${pageNum} .page`).classList.add('active');
+            
+            updateProgress();
+            
+            // Special actions for each page
+            if (pageNum === 3) {
+                initializeMemoryGame();
+            }
+            if (pageNum === 4) {
+                createFloatingHearts();
+                setTimeout(launchConfetti, 1000);
+            }
+            if (pageNum === 5) {
+                createFloatingRosePetals();
+                animateRosePetals();
+                launchRoseConfetti();
+            }
+        }
+        
+        // Navigation dots click
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const pageNum = parseInt(this.getAttribute('data-page'));
+                
+                // Only allow navigation to completed pages or next in sequence
+                if (pageNum <= currentPage + 1) {
+                    goToPage(pageNum);
+                }
+            });
+        });
+        
+        // Start button
+        document.getElementById('start-btn').addEventListener('click', function() {
+            // Show hint before moving
+            document.getElementById('page1-hint').classList.add('show');
+            setTimeout(() => {
+                goToPage(2);
+            }, 1500);
+        });
+        
+        // PAGE 2: Love Code Puzzle
+        const codeDigits = document.querySelectorAll('.code-digit:not([readonly])');
+        const solveBtn1 = document.getElementById('solve-btn1');
+        const hintBtn1 = document.getElementById('hint-btn1');
+        
+        // Calculate BACCHA code: B=2, A=1, C=3, C=3, H=8, A=1 => Sum = 18
+        const correctCode = "18";
+        
+        // Auto-focus and move between inputs
+        codeDigits.forEach((digit, index) => {
+            digit.addEventListener('input', function(e) {
+                // Only allow numbers
+                this.value = this.value.replace(/\D/g, '');
+                
+                // Move to next input if current is filled
+                if (this.value.length === 1 && index < codeDigits.length - 1) {
+                    codeDigits[index + 1].focus();
+                }
+                
+                // Check if code is complete
+                checkCode();
+            });
+            
+            digit.addEventListener('keydown', function(e) {
+                // Move to previous input on backspace if empty
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    codeDigits[index - 1].focus();
+                }
+            });
+        });
+        
+        function checkCode() {
+            let enteredCode = '';
+            codeDigits.forEach(digit => {
+                enteredCode += digit.value;
+            });
+            
+            // Auto-fill the result digits if code is complete
+            if (enteredCode.length === 3) {
+                const b = parseInt(enteredCode[0]) || 0;
+                const a1 = parseInt(enteredCode[1]) || 0;
+                const c1 = parseInt(enteredCode[2]) || 0;
+                
+                // Calculate based on B=2, A=1, C=3, C=3, H=8, A=1
+                // We're just checking if they understand to add the numbers
+                // For simplicity, we'll accept any code that sums to 18
+                const sum = b + a1 + c1;
+                
+                // Fill result digits with the sum
+                const sumStr = sum.toString();
+                const resultDigits = document.querySelectorAll('.code-digit[readonly]');
+                
+                resultDigits[0].value = sumStr.length > 0 ? sumStr[0] : '';
+                resultDigits[1].value = sumStr.length > 1 ? sumStr[1] : '';
+                resultDigits[2].value = sumStr.length > 2 ? sumStr[2] : '';
+                
+                // Show solve button if code is correct
+                if (sum === 18) {
+                    solveBtn1.classList.remove('hidden');
+                    // Mark puzzle as solved
+                    document.querySelector('.dot[data-page="2"]').classList.add('completed');
+                }
+            }
+        }
+        
+        solveBtn1.addEventListener('click', function() {
+            // Celebrate with small confetti
+            miniConfetti();
+            
+            // Show hint for next page
+            document.getElementById('page2-hint').classList.add('show');
+            
+            setTimeout(() => {
+                goToPage(3);
+            }, 2000);
+        });
+        
+        hintBtn1.addEventListener('click', function() {
+            document.getElementById('page2-hint').classList.toggle('show');
+        });
+        
+        // PAGE 3: Memory Game
+        let memoryGame;
+        let moves = 0;
+        let matchedPairs = 0;
+        const totalPairs = 6;
+        
+        function initializeMemoryGame() {
+            memoryGame = document.getElementById('memory-game');
+            memoryGame.innerHTML = '';
+            moves = 0;
+            matchedPairs = 0;
+            
+            document.getElementById('moves-counter').textContent = 'Moves: 0';
+            document.getElementById('pairs-counter').textContent = 'Pairs Found: 0/6';
+            document.getElementById('solve-btn2').classList.add('hidden');
+            
+            // Heart emojis for pairs
+            const heartEmojis = ['❤️', '💖', '💕', '💓', '💗', '💘'];
+            
+            // Create pairs (each emoji appears twice)
+            let cards = [];
+            heartEmojis.forEach(emoji => {
+                cards.push(emoji);
+                cards.push(emoji);
+            });
+            
+            // Shuffle cards
+            cards = shuffleArray(cards);
+            
+            // Create card elements
+            cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.value = emoji;
+                
+                card.innerHTML = `
+                    <div class="front">?</div>
+                    <div class="back">${emoji}</div>
+                `;
+                
+                card.addEventListener('click', flipCard);
+                memoryGame.appendChild(card);
+            });
+            
+            // Auto-flip all cards briefly to show them, then flip back
+            setTimeout(() => {
+                const allCards = document.querySelectorAll('.memory-card');
+                allCards.forEach(card => card.classList.add('flipped'));
+                
+                setTimeout(() => {
+                    allCards.forEach(card => card.classList.remove('flipped'));
+                }, 2000);
+            }, 500);
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+        
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+            
+            this.classList.add('flipped');
+            
+            if (!firstCard) {
+                firstCard = this;
+                return;
+            }
+            
+            secondCard = this;
+            moves++;
+            document.getElementById('moves-counter').textContent = `Moves: ${moves}`;
+            
+            checkForMatch();
+        }
+        
+        function checkForMatch() {
+            const isMatch = firstCard.dataset.value === secondCard.dataset.value;
+            
+            if (isMatch) {
+                disableCards();
+                matchedPairs++;
+                document.getElementById('pairs-counter').textContent = `Pairs Found: ${matchedPairs}/${totalPairs}`;
+                
+                if (matchedPairs === totalPairs) {
+                    // Game completed
+                    document.getElementById('solve-btn2').classList.remove('hidden');
+                    document.querySelector('.dot[data-page="3"]').classList.add('completed');
+                    launchConfetti();
+                }
+            } else {
+                unflipCards();
+            }
+        }
+        
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            
+            resetBoard();
+        }
+        
+        function unflipCards() {
+            lockBoard = true;
+            
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                
+                resetBoard();
+            }, 1000);
+        }
+        
+        function resetBoard() {
+            [firstCard, secondCard, lockBoard] = [null, null, false];
+        }
+        
+        // Solve button for page 3
+        document.getElementById('solve-btn2').addEventListener('click', function() {
+            // Show hint for next page
+            document.getElementById('page3-hint').classList.add('show');
+            
+            setTimeout(() => {
+                goToPage(4);
+            }, 1500);
+        });
+        
+        // Hint button for page 3
+        document.getElementById('hint-btn2').addEventListener('click', function() {
+            document.getElementById('page3-hint').classList.toggle('show');
+        });
+        
+        // PAGE 4: Final page
+        document.getElementById('final-confetti').addEventListener('click', function() {
+            // Launch epic confetti
+            launchConfetti();
+            createFloatingHearts();
+            
+            // Change button text
+            this.innerHTML = '<i class="fas fa-check"></i> Celebration Time!';
+            this.style.background = 'linear-gradient(45deg, #00cc66, #00ff99)';
+            
+            // After 3 seconds, automatically go to Rose Day page
+            setTimeout(() => {
+                goToPage(5);
+            }, 3000);
+        });
+        
+        document.getElementById('restart-btn').addEventListener('click', function() {
+            goToPage(1);
+        });
+        
+        // PAGE 5: Rose Day page
+        document.getElementById('more-roses').addEventListener('click', function() {
+            createFloatingRosePetals();
+            launchRoseConfetti();
+            
+            // Show message
+            const roseMessage = document.createElement('div');
+            roseMessage.style.position = 'fixed';
+            roseMessage.style.top = '20px';
+            roseMessage.style.left = '50%';
+            roseMessage.style.transform = 'translateX(-50%)';
+            roseMessage.style.background = 'rgba(255, 51, 102, 0.9)';
+            roseMessage.style.color = 'white';
+            roseMessage.style.padding = '15px 30px';
+            roseMessage.style.borderRadius = '50px';
+            roseMessage.style.fontSize = '1.3rem';
+            roseMessage.style.zIndex = '10000';
+            roseMessage.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+            roseMessage.style.border = '2px solid white';
+            roseMessage.textContent = 'Sending you endless roses, my Baccha! 🌹';
+            
+            document.body.appendChild(roseMessage);
+            
+            setTimeout(() => {
+                roseMessage.style.opacity = '0';
+                roseMessage.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    document.body.removeChild(roseMessage);
+                }, 500);
+            }, 2000);
+        });
+        
+        document.getElementById('back-to-start').addEventListener('click', function() {
+            goToPage(1);
+        });
+        
+        // Create floating rose petals
+        function createFloatingRosePetals() {
+            const container = document.getElementById('rose-petals-bg');
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'rose-petal';
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.width = (Math.random() * 40 + 20) + 'px';
+                    petal.style.height = petal.style.width;
+                    petal.style.background = `radial-gradient(circle, #ff${Math.floor(Math.random()*100+55)}66, #ff${Math.floor(Math.random()*100+55)}99)`;
+                    petal.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                    petal.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    container.appendChild(petal);
+                    
+                    setTimeout(() => {
+                        petal.remove();
+                    }, 25000);
+                }, i * 300);
+            }
+        }
+        
+        // Animate rose petals on page 5
+        function animateRosePetals() {
+            const petals = document.querySelectorAll('.petal');
+            petals.forEach((petal, index) => {
+                // Add sparkle effect
+                setInterval(() => {
+                    petal.style.boxShadow = `inset 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 51, 102, 0.9)`;
+                    setTimeout(() => {
+                        petal.style.boxShadow = `inset 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(255, 51, 102, 0.8)`;
+                    }, 500);
+                }, 2000 + index * 300);
+            });
+        }
+        
+        // Special rose confetti
+        function launchRoseConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confettiPieces = [];
+            const colors = ['#ff3366', '#ff6699', '#ff0066', '#ff3388', '#ff66aa'];
+            
+            // Create rose petal shaped confetti
+            for (let i = 0; i < 200; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 15 + 10,
+                    d: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncrement: Math.random() * 0.05 + 0.05,
+                    tiltAngle: 0,
+                    shape: 'petal',
+                    rotation: Math.random() * Math.PI * 2
+                });
+            }
+            
+            function drawRoseConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiPieces.forEach((p, i) => {
+                    ctx.beginPath();
+                    
+                    // Update position
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.x += Math.sin(p.d);
+                    p.tiltAngle += p.tiltAngleIncrement;
+                    p.rotation += 0.02;
+                    
+                    // Reset if out of bounds
+                    if (p.x > canvas.width + 50 || p.x < -50 || p.y > canvas.height) {
+                        confettiPieces[i] = {
+                            x: Math.random() * canvas.width,
+                            y: -50,
+                            r: Math.random() * 15 + 10,
+                            d: p.d,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            tilt: Math.floor(Math.random() * 10) - 10,
+                            tiltAngleIncrement: p.tiltAngleIncrement,
+                            tiltAngle: 0,
+                            shape: 'petal',
+                            rotation: Math.random() * Math.PI * 2
+                        };
+                    }
+                    
+                    // Draw rose petal shapes
+                    ctx.save();
+                    ctx.translate(p.x + p.tilt, p.y);
+                    ctx.rotate(p.rotation);
+                    
+                    // Draw petal shape (simplified)
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.r/2);
+                    ctx.bezierCurveTo(p.r/2, -p.r/2, p.r, 0, 0, p.r);
+                    ctx.bezierCurveTo(-p.r, 0, -p.r/2, -p.r/2, 0, -p.r/2);
+                    
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    
+                    // Add petal details
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.r/4);
+                    ctx.bezierCurveTo(p.r/4, -p.r/4, p.r/2, 0, 0, p.r/2);
+                    ctx.bezierCurveTo(-p.r/2, 0, -p.r/4, -p.r/4, 0, -p.r/4);
+                    
+                    ctx.fillStyle = p.color.replace(')', ', 0.7)').replace('rgb', 'rgba');
+                    ctx.fill();
+                    
+                    ctx.restore();
+                });
+                
+                requestAnimationFrame(drawRoseConfetti);
+            }
+            
+            drawRoseConfetti();
+            
+            // Stop after 20 seconds
+            setTimeout(() => {
+                let opacity = 1;
+                const fadeOut = setInterval(() => {
+                    opacity -= 0.05;
+                    canvas.style.opacity = opacity;
+                    if (opacity <= 0) {
+                        clearInterval(fadeOut);
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        canvas.style.opacity = 1;
+                    }
+                }, 50);
+            }, 20000);
+        }
+        
+        // Confetti function
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confettiPieces = [];
+            const colors = ['#ff3366', '#ff6633', '#ffcc00', '#33ff99', '#3399ff', '#cc66ff'];
+            
+            // Create confetti pieces
+            for (let i = 0; i < 300; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 8 + 4,
+                    d: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncrement: Math.random() * 0.05 + 0.05,
+                    tiltAngle: 0,
+                    shape: Math.random() > 0.5 ? 'circle' : 'rect'
+                });
+            }
+            
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiPieces.forEach((p, i) => {
+                    ctx.beginPath();
+                    
+                    // Update position
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.x += Math.sin(p.d);
+                    p.tiltAngle += p.tiltAngleIncrement;
+                    
+                    // Reset if out of bounds
+                    if (p.x > canvas.width + 20 || p.x < -20 || p.y > canvas.height) {
+                        confettiPieces[i] = {
+                            x: Math.random() * canvas.width,
+                            y: -20,
+                            r: p.r,
+                            d: p.d,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            tilt: Math.floor(Math.random() * 10) - 10,
+                            tiltAngleIncrement: p.tiltAngleIncrement,
+                            tiltAngle: 0,
+                            shape: Math.random() > 0.5 ? 'circle' : 'rect'
+                        };
+                    }
+                    
+                    // Draw shapes
+                    ctx.save();
+                    ctx.translate(p.x + p.tilt, p.y);
+                    ctx.rotate(p.tiltAngle);
+                    
+                    if (p.shape === 'circle') {
+                        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.r, -p.r, p.r * 2, p.r * 2);
+                    }
+                    
+                    ctx.restore();
+                });
+                
+                requestAnimationFrame(drawConfetti);
+            }
+            
+            drawConfetti();
+            
+            // Stop confetti after 15 seconds
+            setTimeout(() => {
+                let opacity = 1;
+                const fadeOut = setInterval(() => {
+                    opacity -= 0.05;
+                    canvas.style.opacity = opacity;
+                    if (opacity <= 0) {
+                        clearInterval(fadeOut);
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        canvas.style.opacity = 1;
+                    }
+                }, 50);
+            }, 15000);
+        }
+        
+        // Mini confetti for small celebrations
+        function miniConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confettiPieces = [];
+            const colors = ['#ff3366', '#ffcc00', '#3399ff'];
+            
+            // Create fewer pieces
+            for (let i = 0; i < 100; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 3,
+                    d: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncrement: Math.random() * 0.05 + 0.05,
+                    tiltAngle: 0,
+                    shape: Math.random() > 0.5 ? 'circle' : 'rect'
+                });
+            }
+            
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiPieces.forEach((p, i) => {
+                    ctx.beginPath();
+                    
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.x += Math.sin(p.d);
+                    p.tiltAngle += p.tiltAngleIncrement;
+                    
+                    if (p.y > canvas.height) {
+                        p.y = -10;
+                    }
+                    
+                    ctx.save();
+                    ctx.translate(p.x + p.tilt, p.y);
+                    ctx.rotate(p.tiltAngle);
+                    
+                    if (p.shape === 'circle') {
+                        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.r, -p.r, p.r * 2, p.r * 2);
+                    }
+                    
+                    ctx.restore();
+                });
+                
+                requestAnimationFrame(drawConfetti);
+            }
+            
+            drawConfetti();
+            
+            // Stop after 5 seconds
+            setTimeout(() => {
+                let opacity = 1;
+                const fadeOut = setInterval(() => {
+                    opacity -= 0.1;
+                    canvas.style.opacity = opacity;
+                    if (opacity <= 0) {
+                        clearInterval(fadeOut);
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        canvas.style.opacity = 1;
+                    }
+                }, 50);
+            }, 5000);
+        }
+        
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-bg');
+            const heartColors = ['#ff3366', '#ff6666', '#ff9966', '#ffcc66', '#ff66cc'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-bg';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                    heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 15000);
+                }, i * 300);
+            }
+        }
+        
+        // Initialize floating hearts
+        setInterval(createFloatingHearts, 8000);
+        createFloatingHearts();
+        
+        // Initialize on page load
+        updateProgress();
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' && currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowLeft' && currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        });
+        
+        // Initialize floating rose petals for page 5
+        setInterval(createFloatingRosePetals, 10000);
+    </script>
+</body>
+</html>
